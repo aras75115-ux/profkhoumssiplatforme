@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme Prof. El Khoumssi — Français 3ème Collège</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #faf6ee;
+    --paper: #f2ead8;
+    --amber: #c8860a;
+    --amber-light: #f0a830;
+    --amber-dark: #8b5c00;
+    --red: #c0392b;
+    --green: #1a6b3c;
+    --green-light: #d4edda;
+    --blue: #1a3a6b;
+    --blue-light: #e8f0fb;
+    --border: #d4c49a;
+    --shadow: rgba(26,18,8,0.12);
+    --shadow-strong: rgba(26,18,8,0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 16px var(--shadow-strong);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 64px;
+    gap: 16px;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo-badge {
+    width: 42px; height: 42px;
+    background: var(--amber);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .logo-text span { font-size: 11px; opacity: 0.65; letter-spacing: 0.05em; text-transform: uppercase; }
+  .header-nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: rgba(250,246,238,0.75);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--amber);
+    color: white;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a1208 0%, #2d1f0a 40%, #3d2b10 100%);
+    color: var(--cream);
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8860a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: white;
+  }
+  .hero h1 em { color: var(--amber-light); font-style: normal; }
+  .hero p {
+    font-size: 16px;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--amber-light);
+    line-height: 1;
+  }
+  .stat-l { font-size: 12px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ===== TABS ===== */
+  .tab-bar {
+    background: var(--paper);
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+  }
+  .tab {
+    background: none;
+    border: none;
+    padding: 16px 22px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b5c3a;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .tab:hover { color: var(--amber-dark); }
+  .tab.active {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== COURS CARDS ===== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    color: #6b5c3a;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .course-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow-strong);
+    border-color: var(--amber);
+  }
+  .course-card-top {
+    height: 6px;
+  }
+  .course-card-body { padding: 20px; }
+  .course-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .course-desc { font-size: 13px; color: #6b5c3a; line-height: 1.5; margin-bottom: 14px; }
+  .course-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+  .tag.grammar { background: #fff3cd; color: #856404; }
+  .tag.text { background: #d4edda; color: #155724; }
+  .tag.expression { background: #f8d7da; color: #721c24; }
+
+  /* ===== COURSE DETAIL ===== */
+  .course-detail {
+    display: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .course-detail.open { display: block; }
+  .detail-back {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--amber-dark);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    transition: all 0.2s;
+  }
+  .detail-back:hover { background: var(--amber); color: white; border-color: var(--amber); }
+  .detail-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .detail-sub { color: #6b5c3a; font-size: 14px; margin-bottom: 28px; }
+
+  .lesson-block {
+    margin-bottom: 28px;
+    border-left: 4px solid var(--amber);
+    padding-left: 20px;
+  }
+  .lesson-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .lesson-block p { font-size: 14px; line-height: 1.7; color: #3d2b10; margin-bottom: 8px; }
+  .lesson-block ul { padding-left: 20px; font-size: 14px; color: #3d2b10; }
+  .lesson-block ul li { margin-bottom: 4px; }
+  .exemple-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .exemple-box strong { color: var(--amber-dark); }
+
+  /* Exercise widget */
+  .exercise-block {
+    background: var(--blue-light);
+    border: 1px solid #bee0fb;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .exercise-block h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-text { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .q-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .q-choice {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Source Serif 4', serif;
+  }
+  .q-choice:hover { border-color: var(--amber); background: #fff8e8; }
+  .q-choice.selected { border-color: var(--blue); background: var(--blue-light); font-weight: 700; }
+  .q-choice.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .q-choice.wrong { border-color: var(--red); background: #fde8e6; color: var(--red); }
+  .q-open { width: 100%; border: 2px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 14px; font-family: 'Source Serif 4', serif; resize: vertical; min-height: 60px; }
+  .q-open:focus { outline: none; border-color: var(--amber); }
+  .check-btn {
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+  }
+  .check-btn:hover { background: var(--amber-dark); }
+  .score-badge {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-left: 12px;
+  }
+
+  /* ===== EXAMENS ===== */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .filter-label { font-size: 13px; font-weight: 600; color: #6b5c3a; margin-right: 4px; }
+  .filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    transition: all 0.18s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--amber); color: white; border-color: var(--amber); }
+
+  .exams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .exam-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.22s;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .exam-card:hover {
+    box-shadow: 0 6px 20px var(--shadow-strong);
+    border-color: var(--amber);
+  }
+  .exam-region {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .exam-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .exam-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .exam-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.18s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-sujet { background: var(--blue-light); color: var(--blue); }
+  .btn-sujet:hover { background: var(--blue); color: white; }
+  .btn-correction { background: var(--green-light); color: var(--green); }
+  .btn-correction:hover { background: var(--green); color: white; }
+  .btn-interactive { background: var(--amber); color: white; }
+  .btn-interactive:hover { background: var(--amber-dark); }
+  .btn-disabled { background: #f0ebe0; color: #b0a080; cursor: not-allowed; }
+
+  /* ===== INTERACTIVE EXAM ===== */
+  .iexam-wrap { display: none; }
+  .iexam-wrap.open { display: block; }
+  .iexam-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 24px 32px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .iexam-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+  }
+  .iexam-header p { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+  .iexam-body {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 32px;
+  }
+  .student-info {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .student-info label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6b5c3a; display: block; margin-bottom: 5px; }
+  .student-info input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: 'Source Serif 4', serif;
+    background: white;
+  }
+  .student-info input:focus { outline: none; border-color: var(--amber); }
+  .exam-part {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .exam-part:last-of-type { border-bottom: none; }
+  .part-label {
+    background: var(--amber);
+    color: white;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .reading-text {
+    background: #fefaf2;
+    border-left: 4px solid var(--amber);
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+  }
+  .reading-text cite {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--amber-dark);
+    margin-top: 10px;
+  }
+  .question {
+    margin-bottom: 18px;
+    padding: 14px;
+    background: var(--cream);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .q-label { font-size: 12px; font-weight: 700; color: var(--amber-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .q-enonce { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .q-answer { width: 100%; border: 1.5px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 14px; font-family: 'Source Serif 4', serif; resize: vertical; min-height: 70px; background: white; }
+  .q-answer:focus { outline: none; border-color: var(--amber); }
+  .q-mcq { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .q-mcq-opt {
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Source Serif 4', serif;
+  }
+  .q-mcq-opt:hover { border-color: var(--amber); background: #fff8e8; }
+  .q-mcq-opt.sel { border-color: var(--blue); background: var(--blue-light); font-weight: 700; }
+  .q-mcq-opt.ok { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .q-mcq-opt.err { border-color: var(--red); background: #fde8e6; color: var(--red); }
+  .correction-box {
+    display: none;
+    background: var(--green-light);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #155724;
+    margin-top: 8px;
+  }
+  .correction-box.show { display: block; }
+
+  /* Action bar */
+  .exam-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+  }
+  .action-btn {
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-corriger { background: var(--green); color: white; }
+  .btn-corriger:hover { background: #155724; }
+  .btn-whatsapp { background: #25D366; color: white; }
+  .btn-whatsapp:hover { background: #1da851; }
+  .btn-print { background: var(--blue); color: white; }
+  .btn-print:hover { background: #0d2a5c; }
+  .btn-reset { background: var(--paper); color: var(--ink); border: 1.5px solid var(--border); }
+  .btn-reset:hover { background: var(--border); }
+  .btn-close2 { background: #f8d7da; color: var(--red); border: 1.5px solid #f5c6cb; }
+  .btn-close2:hover { background: var(--red); color: white; }
+
+  .score-display {
+    display: none;
+    background: var(--ink);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .score-display.show { display: block; }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--amber-light);
+    line-height: 1;
+  }
+  .score-msg { font-size: 16px; margin-top: 8px; opacity: 0.8; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: rgba(250,246,238,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  footer strong { color: var(--amber-light); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .site-header, .tab-bar, .exam-actions, .filter-bar, .header-nav, footer, .courses-grid { display: none !important; }
+    .iexam-wrap, .iexam-wrap.open { display: block !important; }
+    .iexam-header { background: white !important; color: black !important; border: 2px solid black; }
+    .exam-btn, .btn-close2 { display: none !important; }
+    body { font-size: 12pt; }
+    .iexam-body { border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { flex-wrap: wrap; height: auto; padding: 12px 16px; }
+    .header-nav { display: none; }
+    .student-info { grid-template-columns: 1fr; }
+    .hero { padding: 40px 16px; }
+    .iexam-header { padding: 16px; }
+    .iexam-body { padding: 16px; }
+    .main { padding: 20px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="header-logo" href="#" onclick="showSection('accueil')">
+      <div class="logo-badge">EK</div>
+      <div class="logo-text">
+        <strong>Prof. El Khoumssi</strong>
+        <span>Français — 3ème Année Collège</span>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="showSection('accueil')">🏠 Accueil</button>
+      <button class="nav-btn" onclick="showSection('cours')">📚 Cours</button>
+      <button class="nav-btn" onclick="showSection('examens')">📝 Examens</button>
+      <button class="nav-btn" onclick="showSection('contact')">📞 Contact</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="accueil-hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Plateforme Pédagogique Interactive ✦</p>
+    <h1>Espace <em>Français</em><br>3ème Année Collège</h1>
+    <p>Cours complets, exercices interactifs et examens régionaux avec correction automatique — par le Prof. El Khoumssi</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">12</span><span class="stat-l">Régions</span></div>
+      <div class="stat"><span class="stat-n">70+</span><span class="stat-l">Examens</span></div>
+      <div class="stat"><span class="stat-n">10</span><span class="stat-l">Cours</span></div>
+      <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Gratuit</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div style="background:var(--paper); border-bottom:2px solid var(--border);">
+  <div class="tab-bar" id="main-tabs">
+    <button class="tab active" onclick="showSection('accueil')">🏠 Accueil</button>
+    <button class="tab" onclick="showSection('cours')">📚 Cours de Langue</button>
+    <button class="tab" onclick="showSection('examens')">📝 Examens Régionaux</button>
+    <button class="tab" onclick="showSection('contact')">📞 Contact Prof.</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ==================== ACCUEIL ==================== -->
+  <section class="section active" id="section-accueil">
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:20px; margin-bottom:36px;">
+      <div style="background:white; border:1px solid var(--border); border-radius:12px; padding:24px; border-top:4px solid var(--amber); box-shadow:0 2px 8px var(--shadow); cursor:pointer;" onclick="showSection('cours')">
+        <div style="font-size:32px; margin-bottom:12px;">📚</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:8px;">Cours de Langue Française</h3>
+        <p style="font-size:13px; color:#6b5c3a; line-height:1.5;">10 leçons complètes : grammaire, conjugaison, vocabulaire, expression écrite et orale, compréhension de texte.</p>
+        <div style="margin-top:14px; font-size:12px; font-weight:700; color:var(--amber); text-transform:uppercase; letter-spacing:0.08em;">Accéder →</div>
+      </div>
+      <div style="background:white; border:1px solid var(--border); border-radius:12px; padding:24px; border-top:4px solid var(--blue); box-shadow:0 2px 8px var(--shadow); cursor:pointer;" onclick="showSection('examens')">
+        <div style="font-size:32px; margin-bottom:12px;">📝</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:8px;">Examens Régionaux</h3>
+        <p style="font-size:13px; color:#6b5c3a; line-height:1.5;">Tous les examens régionaux de 2015 à 2024, pour les 12 régions du Maroc. Sujets + corrections.</p>
+        <div style="margin-top:14px; font-size:12px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.08em;">Accéder →</div>
+      </div>
+      <div style="background:white; border:1px solid var(--border); border-radius:12px; padding:24px; border-top:4px solid var(--green); box-shadow:0 2px 8px var(--shadow); cursor:pointer;" onclick="openInteractiveExam('demo')">
+        <div style="font-size:32px; margin-bottom:12px;">✏️</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:8px;">Examen Interactif</h3>
+        <p style="font-size:13px; color:#6b5c3a; line-height:1.5;">Passez un examen blanc en ligne, corrigez vos réponses et envoyez vos résultats au professeur par WhatsApp.</p>
+        <div style="margin-top:14px; font-size:12px; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:0.08em;">Commencer →</div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1a1208,#3d2b10); color:var(--cream); border-radius:12px; padding:28px 32px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div style="font-size:48px;">👨‍🏫</div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--amber-light); margin-bottom:6px;">Prof. El Khoumssi</h3>
+        <p style="font-size:14px; opacity:0.8; max-width:480px; line-height:1.6;">Professeur de français au collège. Cette plateforme met à votre disposition tous les outils pour réussir vos examens régionaux de 3ème année.</p>
+        <div style="margin-top:14px;">
+          <a href="https://wa.me/212749641" target="_blank" style="background:#25D366; color:white; padding:9px 20px; border-radius:6px; font-size:13px; font-weight:700; text-decoration:none; display:inline-block;">📱 Contacter sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COURS ==================== -->
+  <section class="section" id="section-cours">
+    <div id="courses-list">
+      <h2 class="section-title">📚 Cours de Langue Française</h2>
+      <p class="section-sub">10 leçons complètes — grammaire, conjugaison, vocabulaire, compréhension, expression</p>
+      <div class="courses-grid" id="courses-grid"></div>
+    </div>
+    <div class="course-detail" id="course-detail"></div>
+  </section>
+
+  <!-- ==================== EXAMENS ==================== -->
+  <section class="section" id="section-examens">
+    <div id="exams-list-view">
+      <h2 class="section-title">📝 Examens Régionaux — 3ème Année Collège</h2>
+      <p class="section-sub">Tous les examens régionaux du Maroc (2015–2024). Cliquez sur « Interactif » pour passer l'examen en ligne.</p>
+      <div class="filter-bar">
+        <span class="filter-label">Filtrer par région :</span>
+        <button class="filter-btn active" onclick="filterExams('all', this)">Toutes</button>
+        <button class="filter-btn" onclick="filterExams('Tanger', this)">Tanger-Tétouan</button>
+        <button class="filter-btn" onclick="filterExams('Oriental', this)">Oriental</button>
+        <button class="filter-btn" onclick="filterExams('Fès', this)">Fès-Meknès</button>
+        <button class="filter-btn" onclick="filterExams('Rabat', this)">Rabat-Salé</button>
+        <button class="filter-btn" onclick="filterExams('Casablanca', this)">Casablanca</button>
+        <button class="filter-btn" onclick="filterExams('Marrakech', this)">Marrakech</button>
+        <button class="filter-btn" onclick="filterExams('Souss', this)">Souss-Massa</button>
+        <button class="filter-btn" onclick="filterExams('Drâa', this)">Drâa-Tafilalet</button>
+      </div>
+      <div class="exams-grid" id="exams-grid"></div>
+    </div>
+
+    <!-- Interactive Exam -->
+    <div class="iexam-wrap" id="iexam-container"></div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section" id="section-contact">
+    <div style="max-width:600px;">
+      <h2 class="section-title">📞 Contacter le Prof. El Khoumssi</h2>
+      <p class="section-sub">Pour envoyer vos devoirs, poser vos questions ou obtenir de l'aide</p>
+      <div style="background:white; border:1px solid var(--border); border-radius:12px; padding:32px; box-shadow:0 2px 8px var(--shadow);">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px; padding-bottom:20px; border-bottom:1px dashed var(--border);">
+          <div style="width:64px;height:64px;background:var(--amber);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">👨‍🏫</div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;">Prof. El Khoumssi</div>
+            <div style="font-size:13px;color:#6b5c3a;">Professeur de Français — 3ème Année Collège</div>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6b5c3a;margin-bottom:8px;">WhatsApp</div>
+          <a href="https://wa.me/2120749641" target="_blank" style="display:flex;align-items:center;gap:10px;background:#e8fef2;border:1.5px solid #25D366;border-radius:8px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;">
+            <span style="font-size:22px;">📱</span>
+            <span>+212 0749-641 — Envoyer un message WhatsApp</span>
+          </a>
+        </div>
+        <div style="background:var(--cream);border-radius:8px;padding:16px;font-size:13px;color:#6b5c3a;line-height:1.6;">
+          <strong style="color:var(--ink);">Comment envoyer votre examen ?</strong><br>
+          1. Passez l'examen interactif dans la section « Examens »<br>
+          2. Cliquez sur « 📱 Envoyer à WhatsApp » <br>
+          3. Vos réponses seront automatiquement jointes au message<br>
+          4. Le professeur corrigera et vous répondra rapidement
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Plateforme Prof. El Khoumssi</strong> — Français 3ème Année Collège · Maroc<br>
+  <span style="font-size:11px; opacity:0.5;">Tous les examens sont issus des archives régionales officielles du Maroc</span>
+</footer>
+
+<script>
+// =============================================
+// DATA
+// =============================================
+
+const COURSES = [
+  {
+    id: 'c1',
+    num: 'Cours 01',
+    title: 'Les Types et Formes de Phrases',
+    desc: 'Identifier et transformer les types de phrases : déclarative, interrogative, impérative, exclamative.',
+    tags: ['grammar'],
+    color: '#c8860a',
+    content: {
+      intro: 'La phrase française peut prendre différentes formes selon l\'intention du locuteur. Il est essentiel de savoir les reconnaître et les utiliser correctement à l\'écrit comme à l\'oral.',
+      blocks: [
+        {
+          h: '1. Les types de phrases',
+          p: 'Il existe quatre types de phrases en français :',
+          items: [
+            '📌 La phrase <strong>déclarative</strong> : donne une information. Ex : « Les élèves travaillent bien. »',
+            '❓ La phrase <strong>interrogative</strong> : pose une question. Ex : « Est-ce que tu comprends ? »',
+            '❗ La phrase <strong>exclamative</strong> : exprime un sentiment fort. Ex : « Quel beau travail ! »',
+            '🔔 La phrase <strong>impérative</strong> : donne un ordre ou un conseil. Ex : « Lisez attentivement le texte. »'
+          ]
+        },
+        {
+          h: '2. Les formes de phrases',
+          p: 'Chaque type peut être à la forme affirmative ou négative :',
+          ex: { text: '<strong>Affirmative :</strong> Il vient au cours. → <strong>Négative :</strong> Il ne vient pas au cours.' }
+        },
+        {
+          h: '3. La négation en français',
+          p: 'Les principales formules négatives :',
+          items: ['ne ... pas (négation simple)', 'ne ... jamais (jamais)', 'ne ... rien (rien)', 'ne ... personne (personne)', 'ne ... plus (plus)']
+        }
+      ],
+      exercices: [
+        { type:'qcm', q:'« Ferme la porte ! » est une phrase :', choices:['déclarative','interrogative','impérative','exclamative'], ans:2 },
+        { type:'qcm', q:'Quelle est la forme négative de « Je lis ce livre » ?', choices:['Je lis pas ce livre','Je ne lis pas ce livre','Je ne lis rien ce livre','Je ne lis jamais pas ce livre'], ans:1 },
+        { type:'qcm', q:'« Comme c\'est beau ! » est une phrase :', choices:['déclarative','exclamative','interrogative','impérative'], ans:1 },
+        { type:'qcm', q:'« Avez-vous fini votre travail ? » est une phrase :', choices:['déclarative','exclamative','interrogative','impérative'], ans:2 }
+      ]
+    }
+  },
+  {
+    id: 'c2',
+    num: 'Cours 02',
+    title: 'La Conjugaison — Les Temps du Récit',
+    desc: 'Maîtriser l\'imparfait, le passé simple et le plus-que-parfait dans les textes narratifs.',
+    tags: ['grammar'],
+    color: '#1a3a6b',
+    content: {
+      intro: 'Dans les textes narratifs, certains temps verbaux sont privilégiés pour raconter les événements. Le passé simple sert à exprimer des actions passées précises, tandis que l\'imparfait décrit le cadre et les actions habituelles.',
+      blocks: [
+        { h: 'Le Passé Simple', p: 'Il exprime des actions passées, achevées, qui se sont produites à un moment précis. C\'est le temps du récit littéraire.', ex: { text: '<strong>Il arriva</strong> à l\'école à 8h. Les élèves <strong>se levèrent</strong> à son entrée.' } },
+        { h: 'L\'Imparfait', p: 'Il exprime : les actions longues ou habituelles dans le passé, la description du cadre (décor, personnages).', ex: { text: 'Il <strong>faisait</strong> beau. Les enfants <strong>jouaient</strong> dans la cour chaque matin.' } },
+        { h: 'Le Plus-que-parfait', p: 'Il exprime une action passée qui s\'est produite avant une autre action passée.', ex: { text: 'Quand il <strong>arriva</strong>, ses amis <strong>étaient déjà partis</strong>.' } },
+        { h: 'Tableau de conjugaison — ÊTRE au passé simple', p:'', items:['je fus', 'tu fus', 'il/elle fut', 'nous fûmes', 'vous fûtes', 'ils/elles furent'] },
+        { h: 'Tableau de conjugaison — AVOIR au passé simple', p:'', items:['j\'eus', 'tu eus', 'il/elle eut', 'nous eûmes', 'vous eûtes', 'ils/elles eurent'] }
+      ],
+      exercices: [
+        { type:'qcm', q:'Quel temps est employé pour décrire le décor dans un récit ?', choices:['Le passé simple','L\'imparfait','Le futur simple','Le présent'], ans:1 },
+        { type:'qcm', q:'« Il mangea rapidement et sortit. » — Les verbes sont au :', choices:['Imparfait','Plus-que-parfait','Passé simple','Passé composé'], ans:2 },
+        { type:'qcm', q:'Conjuguez FINIR à la 3ème personne du pluriel du passé simple :', choices:['ils finissaient','ils finirent','ils ont fini','ils finissèrent'], ans:1 },
+        { type:'qcm', q:'« Il avait déjà mangé quand elle arriva. » Le verbe souligné est au :', choices:['Passé simple','Imparfait','Plus-que-parfait','Passé composé'], ans:2 }
+      ]
+    }
+  },
+  {
+    id: 'c3',
+    num: 'Cours 03',
+    title: 'La Compréhension de Texte',
+    desc: 'Techniques pour analyser un texte, identifier l\'idée principale, les personnages et le type de texte.',
+    tags: ['text'],
+    color: '#1a6b3c',
+    content: {
+      intro: 'La compréhension écrite est une compétence fondamentale. Elle implique de lire attentivement un texte et d\'en extraire les informations essentielles pour répondre aux questions.',
+      blocks: [
+        { h: '1. Identifier le type de texte', p: 'Avant de répondre, il faut identifier :', items: ['Le type : narratif, descriptif, argumentatif, explicatif, dialogué', 'Le genre : conte, roman, poème, article de presse, lettre, etc.', 'La source : auteur, titre de l\'œuvre, date de publication'] },
+        { h: '2. Trouver l\'idée principale', p: 'L\'idée principale est ce dont parle le texte en général. Elle se trouve souvent dans la première ou la dernière phrase du paragraphe.', ex: { text: 'Pour trouver l\'idée principale : demandez-vous « De quoi parle ce paragraphe en un mot ou une phrase ? »' } },
+        { h: '3. Répondre avec des éléments du texte', p: 'Toujours justifier vos réponses en citant le texte avec des guillemets.', ex: { text: '<strong>Exemple :</strong> D\'après le texte, « les enfants jouaient dans la rue jusqu\'à la nuit tombée », ce qui montre que...' } },
+        { h: '4. Le vocabulaire en contexte', p: 'Pour expliquer un mot du texte, cherchez des indices dans la phrase et le paragraphe qui l\'entoure. Proposez un synonyme ou une définition.' }
+      ],
+      exercices: [
+        { type:'qcm', q:'Comment justifier une réponse tirée du texte ?', choices:['En résumant','En citant entre guillemets','En inventing','En copiant tout'], ans:1 },
+        { type:'qcm', q:'L\'idée principale d\'un paragraphe se trouve généralement :', choices:['Au milieu','Au début ou à la fin','Partout','Nulle part'], ans:1 },
+        { type:'qcm', q:'Un texte qui raconte une histoire est de type :', choices:['Argumentatif','Explicatif','Narratif','Descriptif'], ans:2 },
+        { type:'qcm', q:'Pour expliquer un mot inconnu dans un texte, on utilise :', choices:['Un dictionnaire uniquement','Le contexte autour du mot','On l\'ignore','On le traduit'], ans:1 }
+      ]
+    }
+  },
+  {
+    id: 'c4',
+    num: 'Cours 04',
+    title: 'La Ponctuation et les Connecteurs Logiques',
+    desc: 'Utiliser correctement la ponctuation et enrichir un texte avec des connecteurs logiques.',
+    tags: ['grammar', 'expression'],
+    color: '#8b5c00',
+    content: {
+      intro: 'La ponctuation et les connecteurs logiques sont des outils essentiels pour structurer et organiser un texte de manière cohérente et claire.',
+      blocks: [
+        { h: '1. Les signes de ponctuation', p: 'Chaque signe a une fonction précise :', items: ['Le point (.) : termine une phrase déclarative', 'Le point d\'interrogation (?) : termine une phrase interrogative', 'Le point d\'exclamation (!) : exprime un sentiment fort', 'La virgule (,) : sépare des éléments de même nature ou des propositions', 'Le point-virgule (;) : sépare deux propositions liées', 'Les deux points (:) : introduisent une explication ou une liste', 'Les guillemets (« ») : encadrent une citation ou un discours direct'] },
+        { h: '2. Les connecteurs logiques', p: 'Ils assurent la cohérence du texte :', items: ['<strong>Addition :</strong> de plus, en outre, également, aussi', '<strong>Opposition :</strong> mais, cependant, néanmoins, pourtant', '<strong>Cause :</strong> car, parce que, puisque, en raison de', '<strong>Conséquence :</strong> donc, ainsi, c\'est pourquoi, par conséquent', '<strong>But :</strong> pour, afin de, dans le but de', '<strong>Temps :</strong> d\'abord, ensuite, puis, enfin, après'] }
+      ],
+      exercices: [
+        { type:'qcm', q:'Quel connecteur exprime une cause ?', choices:['donc','mais','parce que','ensuite'], ans:2 },
+        { type:'qcm', q:'Quel signe introduit une liste ?', choices:['La virgule','Le point d\'interrogation','Les deux points','Le point-virgule'], ans:2 },
+        { type:'qcm', q:'« Il travaille dur, <u>cependant</u> il échoue. » — « cependant » exprime :', choices:['Une cause','Une opposition','Une conséquence','Une addition'], ans:1 },
+        { type:'qcm', q:'Quel connecteur introduit une conclusion ?', choices:['D\'abord','En outre','En conclusion','Puisque'], ans:2 }
+      ]
+    }
+  },
+  {
+    id: 'c5',
+    num: 'Cours 05',
+    title: 'Le Discours Direct et Indirect',
+    desc: 'Transformer les paroles rapportées du discours direct au discours indirect et vice versa.',
+    tags: ['grammar'],
+    color: '#721c24',
+    content: {
+      intro: 'Le discours direct rapporte les paroles telles qu\'elles ont été prononcées, tandis que le discours indirect les intègre dans une proposition subordonnée.',
+      blocks: [
+        { h: 'Le Discours Direct', p: 'Les paroles sont citées entre guillemets, précédées d\'un verbe introducteur et de deux points.', ex: { text: 'Il dit : « Je viendrai demain. »' } },
+        { h: 'Le Discours Indirect', p: 'Les paroles sont rapportées dans une subordonnée. Plusieurs changements s\'opèrent.', ex: { text: 'Il dit qu\'il viendrait le lendemain.' } },
+        { h: 'Les changements au discours indirect', p: '', items: ['<strong>Pronoms :</strong> « je » → « il/elle »', '<strong>Temps :</strong> présent → imparfait ; futur → conditionnel', '<strong>Indicateurs de temps :</strong> « demain » → « le lendemain » ; « hier » → « la veille »', '<strong>Conjonction :</strong> on ajoute « que » après le verbe introducteur'] }
+      ],
+      exercices: [
+        { type:'qcm', q:'Transformez : Il dit : « Je suis fatigué. » → Il dit que :', choices:['je suis fatigué','il est fatigué','il était fatigué','il sera fatigué'], ans:2 },
+        { type:'qcm', q:'« demain » au discours indirect devient :', choices:['hier','aujourd\'hui','le lendemain','ce jour-là'], ans:2 },
+        { type:'qcm', q:'La subordonnée au discours indirect est introduite par :', choices:['car','que','mais','si'], ans:1 },
+        { type:'qcm', q:'Le futur simple au discours indirect devient :', choices:['Le passé composé','L\'imparfait','Le conditionnel présent','Le futur antérieur'], ans:2 }
+      ]
+    }
+  },
+  {
+    id: 'c6',
+    num: 'Cours 06',
+    title: 'La Description — Texte Descriptif',
+    desc: 'Apprendre à rédiger un texte descriptif riche : lieu, personnage, objet.',
+    tags: ['text', 'expression'],
+    color: '#2e7d32',
+    content: {
+      intro: 'La description permet de donner à voir, à entendre, à ressentir. Elle fait appel aux cinq sens et utilise un vocabulaire précis et varié.',
+      blocks: [
+        { h: '1. Les caractéristiques du texte descriptif', p: '', items: ['Il est statique : pas d\'action principale', 'Il utilise l\'imparfait ou le présent', 'Il fait appel aux cinq sens : vue, ouïe, odorat, toucher, goût', 'Il emploie des adjectifs qualificatifs variés', 'Il utilise des comparaisons et des métaphores'] },
+        { h: '2. Plan d\'une description', p: '', items: ['Vue d\'ensemble (panorama) → du général au particulier', 'Détails importants → du premier plan à l\'arrière-plan', 'Impression générale → l\'atmosphère, les émotions'] },
+        { h: '3. Outils linguistiques de la description', p: '', items: ['Adjectifs qualificatifs : grand, lumineux, sombre, bruyant...', 'Comparaisons : « blanc comme neige »', 'Métaphores : « la mer est un miroir »', 'Adverbes de manière : doucement, lentement...'] }
+      ],
+      exercices: [
+        { type:'qcm', q:'Quel temps est principalement utilisé dans un texte descriptif au passé ?', choices:['Passé simple','Futur','Imparfait','Présent'], ans:2 },
+        { type:'qcm', q:'« Ses yeux brillaient comme des étoiles » est :', choices:['Une métaphore','Une comparaison','Une hyperbole','Une personnification'], ans:1 },
+        { type:'qcm', q:'« Le vent était une voix mystérieuse » est :', choices:['Une comparaison','Une métaphore','Une énumération','Un adverbe'], ans:1 },
+        { type:'qcm', q:'Dans une description, on passe généralement :', choices:['Du détail au général','Du général au particulier','De gauche à droite','Du haut vers le bas'], ans:1 }
+      ]
+    }
+  },
+  {
+    id: 'c7',
+    num: 'Cours 07',
+    title: 'L\'Expression de l\'Opinion et l\'Argumentation',
+    desc: 'Donner et défendre une opinion, rédiger un texte argumentatif structuré.',
+    tags: ['expression'],
+    color: '#4a148c',
+    content: {
+      intro: 'Savoir argumenter est une compétence fondamentale. Il s\'agit de défendre une thèse avec des arguments et des exemples convaincants.',
+      blocks: [
+        { h: '1. Structure d\'un texte argumentatif', p: '', items: ['Introduction : présentation du sujet + thèse (votre opinion)', 'Développement : 2 ou 3 arguments + exemples pour chacun', 'Conclusion : récapitulation + ouverture sur une question plus large'] },
+        { h: '2. Les formules pour exprimer une opinion', p: '', items: ['Je pense que... / Je crois que...', 'À mon avis / Selon moi / D\'après moi...', 'Il me semble que... / J\'estime que...', 'Je suis convaincu(e) que...'] },
+        { h: '3. Les formules de concession', p: 'Reconnaître le point de vue adverse avant de réfuter :', ex: { text: '« Certes, certains affirment que... Cependant, il faut reconnaître que... »' } }
+      ],
+      exercices: [
+        { type:'qcm', q:'Dans un texte argumentatif, la thèse est :', choices:['Un exemple','Un argument','L\'opinion de l\'auteur','La conclusion'], ans:2 },
+        { type:'qcm', q:'Quelle formule exprime une opinion personnelle ?', choices:['Il était une fois','À mon avis','En effet','Tout d\'abord'], ans:1 },
+        { type:'qcm', q:'« Certes... mais... » exprime :', choices:['Une cause','Une conséquence','Une concession','Une addition'], ans:2 },
+        { type:'qcm', q:'L\'ordre logique d\'un texte argumentatif est :', choices:['Conclusion – Argument – Introduction','Argument – Introduction – Conclusion','Introduction – Arguments – Conclusion','Arguments – Conclusion – Introduction'], ans:2 }
+      ]
+    }
+  },
+  {
+    id: 'c8',
+    num: 'Cours 08',
+    title: 'Les Figures de Style',
+    desc: 'Identifier et utiliser les principales figures de style : comparaison, métaphore, personnification, hyperbole.',
+    tags: ['text', 'expression'],
+    color: '#006064',
+    content: {
+      intro: 'Les figures de style sont des procédés rhétoriques qui permettent d\'embellir le langage, de le rendre plus expressif et plus persuasif. Elles sont très présentes dans la poésie et la littérature.',
+      blocks: [
+        { h: 'La comparaison', p: 'Rapproche deux éléments à l\'aide d\'un outil de comparaison (comme, tel que, pareil à...)', ex: { text: '« Il était <strong>fort comme</strong> un lion. »' } },
+        { h: 'La métaphore', p: 'Comparaison sans outil de comparaison, plus directe et plus percutante.', ex: { text: '« Il est un <strong>lion</strong> sur le terrain. »' } },
+        { h: 'La personnification', p: 'Attribue des caractéristiques humaines à un objet, un animal ou une idée abstraite.', ex: { text: '« Le vent <strong>murmurait</strong> entre les arbres. »' } },
+        { h: 'L\'hyperbole', p: 'Exagération pour renforcer l\'expression.', ex: { text: '« J\'ai <strong>attendu une éternité</strong>. »' } },
+        { h: 'L\'anaphore', p: 'Répétition d\'un même mot ou groupe de mots en début de phrase.', ex: { text: '« <strong>Il faut</strong> travailler. <strong>Il faut</strong> persévérer. <strong>Il faut</strong> réussir. »' } }
+      ],
+      exercices: [
+        { type:'qcm', q:'« La lune est une lampe d\'argent » est :', choices:['Une comparaison','Une métaphore','Une hyperbole','Une anaphore'], ans:1 },
+        { type:'qcm', q:'« Les étoiles <strong>dansaient</strong> dans le ciel » est :', choices:['Une métaphore','Une hyperbole','Une personnification','Une anaphore'], ans:2 },
+        { type:'qcm', q:'« Je t\'ai dit <strong>mille fois</strong> de ranger ta chambre » est :', choices:['Une comparaison','Une personnification','Une hyperbole','Une métaphore'], ans:2 },
+        { type:'qcm', q:'Quelle est la différence entre comparaison et métaphore ?', choices:['Aucune','La métaphore a un outil de comparaison','La comparaison n\'a pas d\'outil','La comparaison a un outil de comparaison'], ans:3 }
+      ]
+    }
+  },
+  {
+    id: 'c9',
+    num: 'Cours 09',
+    title: 'La Lettre et le Texte Épistolaire',
+    desc: 'Rédiger une lettre formelle ou informelle selon les normes : présentation, formules, contenu.',
+    tags: ['expression'],
+    color: '#bf360c',
+    content: {
+      intro: 'La lettre est un mode de communication écrit qui obéit à des règles de présentation précises. Il existe deux types principaux : la lettre formelle (officielle) et la lettre informelle (personnelle).',
+      blocks: [
+        { h: '1. Structure de la lettre formelle', p: '', items: ['En-tête : nom et adresse de l\'expéditeur (haut gauche)', 'Lieu et date (haut droite)', 'Nom et adresse du destinataire (à droite sous la date)', 'Objet de la lettre', 'Formule d\'appel : « Monsieur/Madame »', 'Corps : introduction + développement + conclusion', 'Formule de politesse', 'Signature'] },
+        { h: '2. Formules d\'appel', p: '', items: ['Formelle : « Monsieur le Directeur », « Madame »', 'Semi-formelle : « Cher Professeur »', 'Informelle : « Mon cher ami », « Chère Marie »'] },
+        { h: '3. Formules de politesse', p: '', items: ['Très formelle : « Je vous prie d\'agréer, Madame/Monsieur, l\'expression de mes salutations distinguées. »', 'Formelle : « Veuillez recevoir mes cordiales salutations. »', 'Informelle : « Bien amicalement », « À bientôt »'] }
+      ],
+      exercices: [
+        { type:'qcm', q:'La date dans une lettre se place :', choices:['En bas à gauche','En haut à droite','Au centre','En bas à droite'], ans:1 },
+        { type:'qcm', q:'Quelle formule de politesse convient à une lettre formelle ?', choices:['À bientôt','Grosses bises','Salutations distinguées','Amicalement'], ans:2 },
+        { type:'qcm', q:'L\'objet d\'une lettre sert à :', choices:['Signer la lettre','Indiquer le sujet de la lettre','Remercier le destinataire','Donner l\'adresse'], ans:1 },
+        { type:'qcm', q:'Dans une lettre personnelle, on utilise :', choices:['Des formules très officielles','Un langage familier et chaleureux','Aucune formule','Des formules de politesse très formelles'], ans:1 }
+      ]
+    }
+  },
+  {
+    id: 'c10',
+    num: 'Cours 10',
+    title: 'Préparation à l\'Examen Régional',
+    desc: 'Stratégies de préparation, structure de l\'examen, conseils et astuces pour réussir.',
+    tags: ['text', 'expression', 'grammar'],
+    color: '#1a1208',
+    content: {
+      intro: 'L\'examen régional de français en 3ème année du collège évalue quatre compétences principales. Voici un guide complet pour aborder l\'examen en toute confiance.',
+      blocks: [
+        { h: '1. Structure de l\'examen régional', p: '', items: ['Partie I — Compréhension écrite (8 points)', 'Partie II — Langue (langue et grammaire) (8 points)', 'Partie III — Production écrite (4 points)'] },
+        { h: '2. Conseils pour la compréhension', p: '', items: ['Lire le texte 2 fois avant de répondre', 'Souligner les mots-clés', 'Relever les informations dans l\'ordre des questions', 'Toujours citer le texte pour justifier', 'Répondre en phrases complètes'] },
+        { h: '3. Conseils pour la partie Langue', p: '', items: ['Réviser la conjugaison (passé simple, imparfait, conditionnel)', 'Réviser les types et formes de phrases', 'Réviser le discours direct/indirect', 'Réviser les connecteurs logiques', 'Vérifier les accords (sujet-verbe, nom-adjectif)'] },
+        { h: '4. Conseils pour la production écrite', p: '', items: ['Faire un brouillon avec un plan avant d\'écrire', 'Respecter la consigne (type, longueur)', 'Utiliser des connecteurs logiques', 'Varier le vocabulaire', 'Relire et corriger à la fin'] },
+        { h: '5. Gestion du temps', p: '', ex: { text: '<strong>2h30 au total :</strong> 30 min compréhension · 30 min langue · 45 min production · 15 min relecture' } }
+      ],
+      exercices: [
+        { type:'qcm', q:'Combien de points vaut la compréhension dans l\'examen régional ?', choices:['4 points','6 points','8 points','10 points'], ans:2 },
+        { type:'qcm', q:'Que faire avant de répondre aux questions de compréhension ?', choices:['Écrire immédiatement','Lire le texte deux fois','Regarder les réponses','Sauter les questions difficiles'], ans:1 },
+        { type:'qcm', q:'Quelle est la première étape de la production écrite ?', choices:['Rédiger directement','Faire un plan (brouillon)','Conclure','Corriger l\'orthographe'], ans:1 },
+        { type:'qcm', q:'Combien de temps est conseillé pour la production écrite ?', choices:['15 minutes','30 minutes','45 minutes','1 heure'], ans:2 }
+      ]
+    }
+  }
+];
+
+// =============================================
+const EXAMS = [
+  // Tanger
+  { region:'Tanger-Tétouan-Al Hoceima', year:2022, sujet:'https://drive.google.com/file/d/10qx9rwgDDW7btBCn5I9yW5PO9ZiDv_Iv/view', correction:null, interactive:true },
+  { region:'Tanger-Tétouan-Al Hoceima', year:2021, sujet:'https://drive.google.com/file/d/11Zuvo-OLad_K9qkkKCTCC51dTq44WXLo/view', correction:'https://drive.google.com/file/d/11_NkrFAyzUA8eZgv1qx8DY0m3VD4dQAE/view', interactive:true },
+  { region:'Tanger-Tétouan-Al Hoceima', year:2019, sujet:'https://drive.google.com/file/d/11Dy4Wr4JuWBGpt4dklW_Fq7JHzY5F6ZG/view', correction:'https://drive.google.com/file/d/11WM8PMD-_gmvHurcz6nkFFzrg96n3w7J/view', interactive:false },
+  { region:'Tanger-Tétouan-Al Hoceima', year:2017, sujet:'https://drive.google.com/file/d/114yowwbw7IN5AxQ9NnC_UEm0F04EsZNy/view', correction:'https://drive.google.com/file/d/11CxURPkiCD7cGXPPbGp_3VKAp8qy9OhF/view', interactive:false },
+  { region:'Tanger-Tétouan-Al Hoceima', year:2016, sujet:'https://drive.google.com/file/d/10vqqMsE828iMS_8vHKU7vRmQ-LCIHnsU/view', correction:'https://drive.google.com/file/d/1118sUTb-0REcz0uxsjYcJG7atzibde6-/view', interactive:false },
+  { region:'Tanger-Tétouan-Al Hoceima', year:2015, sujet:'https://drive.google.com/file/d/10rgVbw6sKNJfgmRZQIaubmluJuG74oLw/view', correction:'https://drive.google.com/file/d/10uZNt-6MRJnX7qFoR5HOlNFV1JBJO-Yc/view', interactive:false },
+  // Oriental
+  { region:'Oriental', year:2019, sujet:'https://drive.google.com/file/d/12MSvxsK7TTxVrRVllFABLC7I-83E25Wj/view', correction:'https://drive.google.com/file/d/12RQaQT9_VioEfantu0hJQ4vnCFGDX6Ii/view', interactive:false },
+  { region:'Oriental', year:2018, sujet:'https://drive.google.com/file/d/12EUT5u8yGu9Gln8QXDiZy6W0DZiX35S3/view', correction:'https://drive.google.com/file/d/12KMwBxw09r2yp8ZpooAwlCEL5e__v8on/view', interactive:false },
+  { region:'Oriental', year:2017, sujet:'https://drive.google.com/file/d/1268a3Mrpx9KsJDGh053luZ2MaPlCLWKK/view', correction:'https://drive.google.com/file/d/128XaQ0fmdJpanM8y-Iup8iHJTlDtD2a4/view', interactive:false },
+  { region:'Oriental', year:2016, sujet:'https://drive.google.com/file/d/1231FEI1pqvUs-EzcQA0Kj_Fs9_tC2c5S/view', correction:'https://drive.google.com/file/d/124LNN1jtV9DiPue9QauiZMJ7ZzclvOXU/view', interactive:false },
+  // Fès
+  { region:'Fès-Meknès', year:2024, sujet:'https://drive.google.com/open?id=1gH1U10SbNUbr72J1D6XuvUgnottnlgRt', correction:null, interactive:false },
+  { region:'Fès-Meknès', year:2022, sujet:'https://drive.google.com/open?id=11d944hNA_x4bx9i38ADlT7RQcH-PG3CP', correction:'https://drive.google.com/open?id=1Ylob3JiVpBDbLGleVCIl7Mzp_wvpxpl_', interactive:true },
+  { region:'Fès-Meknès', year:2021, sujet:'https://drive.google.com/file/d/10nA_Oop6PNfs6YJtpnlOvKAW2rGA_z04/view', correction:'https://drive.google.com/file/d/10ocgYom9E-SJoEJSu19Gf5_IcfK-OXme/view', interactive:false },
+  { region:'Fès-Meknès', year:2019, sujet:'https://drive.google.com/file/d/10iDevIVhy_GzFE29eLM39EJNs6g0glD3/view', correction:'https://drive.google.com/file/d/10j55MqSl_lzpFuKeccONYcZLDKo10l59/view', interactive:false },
+  // Rabat
+  { region:'Rabat-Salé-Kénitra', year:2021, sujet:'https://drive.google.com/file/d/1nhT-kvRX_v4AG3NPUNJEbHiEXUaRUIyH/view', correction:'https://drive.google.com/file/d/1njIv810mtxhIBDCO-XoYjkFX8ORRwG2U/view', interactive:false },
+  { region:'Rabat-Salé-Kénitra', year:2019, sujet:'https://drive.google.com/file/d/1nSjbdE3c5-s8eRddhkL2p-OHWJVIwss1/view', correction:'https://drive.google.com/file/d/1nTtwOgcxMUuWbwzkbmST8Dx8Bx0n5v-O/view', interactive:false },
+  { region:'Rabat-Salé-Kénitra', year:2017, sujet:'https://drive.google.com/file/d/1nFs02T90Vn9rNWXiYnBtIx-9fEgycy2P/view', correction:'https://drive.google.com/file/d/1nNtaSmnV4z5dKHLn4cytKczwU8mI28uf/view', interactive:false },
+  { region:'Rabat-Salé-Kénitra', year:2016, sujet:'https://drive.google.com/file/d/1nEPDGmS55ylbFbH7k9W-6Yyd1MqwFEmp/view', correction:'https://drive.google.com/file/d/1nEx9aUFwu6CO03Fmay8eCK13utLP64yR/view', interactive:false },
+  // Casablanca
+  { region:'Casablanca-Settat', year:2023, sujet:'https://drive.google.com/open?id=1Vb7tV04r0WkSuZeki6Bs7cmnNaqsHbMB', correction:'https://drive.google.com/open?id=1WeJtNoJN79Sic1wc7y8ussagOnwGxmNS', interactive:true },
+  { region:'Casablanca-Settat', year:2022, sujet:'https://drive.google.com/file/d/1Q5o_QCKH3cU4RZoj2cUSPKHRp3uWSN1n/view', correction:'https://drive.google.com/file/d/1Q75orP5mkYSfNayfO9ovCnYwVoIp_nIV/view', interactive:true },
+  { region:'Casablanca-Settat', year:2021, sujet:'https://drive.google.com/file/d/1-XFjDd49D8odYmKhuyK1ZtRBp2QNbh1B/view', correction:'https://drive.google.com/file/d/1-YZWqyzzemmZ579y3pLdT907RvvzrEIw/view', interactive:false },
+  { region:'Casablanca-Settat', year:2019, sujet:'https://drive.google.com/file/d/17WodWQYuGFEPVyrh6nknZCYmARxDo6eu/view', correction:'https://drive.google.com/file/d/17ZmWD93dpP9wFSXCnlceF1dXqA01TeqO/view', interactive:false },
+  { region:'Casablanca-Settat', year:2018, sujet:'https://drive.google.com/file/d/1-S9XL9nIwXTDMs8oJ1ks5xmc11rekxil/view', correction:'https://drive.google.com/file/d/1-SNLQNKIb_k4zq9rPRHX68noJ120fZI7/view', interactive:false },
+  { region:'Casablanca-Settat', year:2017, sujet:'https://drive.google.com/file/d/1-M7xMg1T-ZqohAzG2G11Tx0QmbH5awyt/view', correction:'https://drive.google.com/file/d/1-S2Mqq4POkV69THJmLAlR2w8sbLJq3H2/view', interactive:false },
+  { region:'Casablanca-Settat', year:2016, sujet:'https://drive.google.com/file/d/1-AhuxhRttPE5Ri01mXAkaC4TfKGI7IBs/view', correction:'https://drive.google.com/file/d/1-IOx2FlF9mFpoY-ZZDeZtT5zKzxU-MT6/view', interactive:false },
+  // Marrakech
+  { region:'Marrakech-Safi', year:2024, sujet:'https://drive.google.com/open?id=1pEg7awmooNvr-fnc6S1RBfzqlNoTvp5-', correction:null, interactive:false },
+  { region:'Marrakech-Safi', year:2022, sujet:'https://drive.google.com/file/d/1zxaBPBAKBOxiuxnw_XjTzKzhD4kasVF4/view', correction:'https://drive.google.com/file/d/13zw4vna5eKbDlyNazc6qR1VXhV-DOGRL/view', interactive:true },
+  { region:'Marrakech-Safi', year:2021, sujet:'https://drive.google.com/file/d/1S6eU7VN06O2Q_oqJKMbMLg4kPyawY2FM/view', correction:'https://drive.google.com/file/d/1rTm6tH-trWKRQi5VQ__Rf2cnJ-vF9MbY/view', interactive:false },
+  { region:'Marrakech-Safi', year:2018, sujet:'https://drive.google.com/file/d/1R_9r6bEHZ5Z7mYtQnlDso7s6_-ZSJBAT/view', correction:'https://drive.google.com/file/d/1Rbzdv_7FgHIcfgCeJBNNyabihJbPcMjx/view', interactive:false },
+  { region:'Marrakech-Safi', year:2017, sujet:'https://drive.google.com/file/d/1AHaM4aD5V2mqaU1tq1CR-5qZYloZOdz6/view', correction:'https://drive.google.com/file/d/1ANeIn_4VGPe6sQyoAm79Jn7OhKPybFYZ/view', interactive:false },
+  // Souss
+  { region:'Souss-Massa', year:2022, sujet:'https://drive.google.com/file/d/1YVLz3AoeYOMMBm022Iu47PFYsung5rcP/view', correction:'https://drive.google.com/file/d/1YY4Gh5AMajc9EepsnpmKyTT3-c8_Qk2X/view', interactive:true },
+  { region:'Souss-Massa', year:2021, sujet:'https://drive.google.com/file/d/10Q0I5qbavvCeYlibF3xjmIO_F67mJCJm/view', correction:'https://drive.google.com/file/d/10XI5EpIYTwmXjpJMSy4rNRqUZ16tbMz0/view', interactive:false },
+  { region:'Souss-Massa', year:2019, sujet:'https://drive.google.com/file/d/10PRtopKUBumotAxw2J6jnKzBpehOvk3V/view', correction:'https://drive.google.com/file/d/10Pss1sZmFeb2QD9n8Cw6Z_PszM8tZpim/view', interactive:false },
+  { region:'Souss-Massa', year:2017, sujet:'https://drive.google.com/file/d/10OOm3n2TLJjEB4zG8X5AsB6gZpOE8Y4c/view', correction:'https://drive.google.com/file/d/10OrcGmn4ODtr4v-TxUFrRwa7bMkkHf4K/view', interactive:false },
+  // Drâa
+  { region:'Drâa-Tafilalet', year:2024, sujet:'https://drive.google.com/open?id=1gEJ5xe0bbn58BVOoTPVbfWyDqGalw3_M', correction:null, interactive:false },
+  { region:'Drâa-Tafilalet', year:2022, sujet:'https://drive.google.com/file/d/1XpP2j-fqH8rYB_UON3IuWcxvdd4OieY9/view', correction:'https://drive.google.com/file/d/1YnJ9MqX1USsomf459aW36Ulu6EIuQ9fT/view', interactive:true },
+  { region:'Drâa-Tafilalet', year:2021, sujet:'https://drive.google.com/file/d/107h1A1JARtphfn9C0DrIMRiApcOisqUS/view', correction:'https://drive.google.com/file/d/1096KwdesgAq70bkE_C1dT3L6tXP2CoAr/view', interactive:false },
+  { region:'Drâa-Tafilalet', year:2018, sujet:'https://drive.google.com/file/d/1-ygps0tqRkKgDw1EWEINpsXuxYmFJGzM/view', correction:'https://drive.google.com/file/d/1-zir1pTD1ZW_r3xpJ34EeDIQL_sGvza3/view', interactive:false },
+  // Béni Mellal
+  { region:'Béni Mellal-Khénifra', year:2022, sujet:'https://drive.google.com/file/d/1WhDShcLI8m1PIILVoIsAjpmbWuUyxNmE/view', correction:'https://drive.google.com/file/d/1WiuvCiIDB6WB_pQB4IB1s9NtvdqGbCpX/view', interactive:false },
+  { region:'Béni Mellal-Khénifra', year:2021, sujet:'https://drive.google.com/file/d/1n3fe-50Osp7Txp55fy_VD2qnhE4-oqkn/view', correction:'https://drive.google.com/file/d/1n7z13nDdHTTNFyKMF8-324jAbi9F_Pcj/view', interactive:false },
+  // Guelmim
+  { region:'Guelmim-Oued Noun', year:2022, sujet:'https://drive.google.com/file/d/12cupMMk1aVdMRJo-O7ykUoLDK4MEZDDm/view', correction:'https://drive.google.com/file/d/12j3mVnWyQ_owCprFBlQ8qRyhR2Bxn0Zw/view', interactive:false },
+  { region:'Guelmim-Oued Noun', year:2021, sujet:'https://drive.google.com/file/d/1EwO08vPGIxluJRMk1F5jCluBiUG2Gzqc/view', correction:'https://drive.google.com/file/d/13coGGOoZMm37xoTyEkUrNH-Ekyx3asf-/view', interactive:false },
+  { region:'Guelmim-Oued Noun', year:2019, sujet:'https://drive.google.com/file/d/13gaquzxD4VW9naTkOMMQzpOBzIebdXCn0/view', correction:'https://drive.google.com/file/d/13wEuxbXhxWJ19mfbfgSuRmOQBzlc0_jg/view', interactive:false },
+  // Laâyoune
+  { region:'Laâyoune-Sakia El Hamra', year:2024, sujet:'https://drive.google.com/open?id=1xfekt2iZeYQv6FqfqeKAS5W-Myuecvbf', correction:null, interactive:false },
+  { region:'Laâyoune-Sakia El Hamra', year:2022, sujet:'https://drive.google.com/file/d/1V3c4rgQ3q8yJQJB9gZ0pUglSaOVMjcsH/view', correction:null, interactive:false },
+  { region:'Laâyoune-Sakia El Hamra', year:2021, sujet:'https://drive.google.com/file/d/1pR1G6O2F72V4QloiK7mWVyiCOl0RVJS6/view', correction:'https://drive.google.com/file/d/1pTJ3vb7MAzqrd7xdbBS4-n-OqQNJUu4l/view', interactive:false },
+  { region:'Laâyoune-Sakia El Hamra', year:2019, sujet:'https://drive.google.com/file/d/1pKwkM7A3-F3z6Mvp6li_x25_L-wEtKyC/view', correction:'https://drive.google.com/file/d/1pQ-uf3GXqXe8lFXaIOxs5lg3QrBFFlt2/view', interactive:false },
+  // Dakhla
+  { region:'Dakhla-Oued Ed-Dahab', year:2022, sujet:'https://drive.google.com/file/d/1Ynw2cVXr-ntR9l_Xn3eA9oq9sEFEMBNX/view', correction:'https://drive.google.com/file/d/1prICrUZRJ2c-djD6ATwu5GsCZyZd2edP/view', interactive:false },
+  { region:'Dakhla-Oued Ed-Dahab', year:2021, sujet:'https://drive.google.com/file/d/1po6kchE4JbgZu4J5g6xglVAnKXCqwSkI/view', correction:'https://drive.google.com/file/d/1prICrUZRJ2c-djD6ATwu5GsCZyZd2edP/view', interactive:false },
+  { region:'Dakhla-Oued Ed-Dahab', year:2019, sujet:'https://drive.google.com/file/d/1phBPB6nXXFlGXf2La1ghH8Wrj2dsMkOU/view', correction:'https://drive.google.com/file/d/1pmq7IAxWb9A_vJQTF5H0zkigNFuKgR62/view', interactive:false },
+  { region:'Dakhla-Oued Ed-Dahab', year:2016, sujet:'https://drive.google.com/file/d/1pdvjdQosQbGmmCHEjVABzryt05lI1pgd/view', correction:'https://drive.google.com/file/d/1peGJgAUUN6nT9rh0y0HtJMHBJPRDkX83/view', interactive:false },
+];
+
+// Interactive exam template
+const INTERACTIVE_EXAM = {
+  titre: 'Examen Régional Interactif',
+  texte: `Dans un petit village perdu au cœur de l'Atlas, vivait un vieux berger nommé Youssef. Chaque matin, il conduisait son troupeau vers les pâturages verdoyants de la montagne. Sa vie était simple, rythmée par les saisons et les besoins de ses bêtes.
+
+Un jour d'automne, alors que le ciel se couvrait de nuages sombres, Youssef trouva un jeune renard blessé au bord d'un ruisseau. La patte arrière de l'animal était prise dans un piège de fer. Sans hésiter, le vieux berger s'agenouilla et libéra doucement la bête. Il la porta jusqu'à sa cabane où il la soigna pendant plusieurs jours.
+
+Ses voisins s'étonnèrent de cette bonté. « Pourquoi prendre soin d'un animal qui mange les poules ? » lui demandèrent-ils. Youssef sourit et répondit simplement : « Parce que souffrir est quelque chose que nous partageons tous. »`,
+  source: 'Texte adapté — Récit berbère traditionnel',
+  questions: [
+    { id:'q1', label:'Question 1', enonce:'Quel est le nom du personnage principal du texte ?', type:'mcq', choices:['Ali','Youssef','Ibrahim','Hassan'], ans:1, correction:'Le personnage principal est Youssef, un vieux berger vivant dans un village de l\'Atlas.' },
+    { id:'q2', label:'Question 2', enonce:'Où vivait le vieux berger ?', type:'mcq', choices:['Au bord de la mer','Dans une ville moderne','Dans un village de l\'Atlas','Au Sahara'], ans:2, correction:'Il vivait « dans un petit village perdu au cœur de l\'Atlas ».' },
+    { id:'q3', label:'Question 3', enonce:'Quel animal le berger a-t-il trouvé ?', type:'mcq', choices:['Un chien','Un loup','Un aigle','Un renard'], ans:3, correction:'Il trouva « un jeune renard blessé au bord d\'un ruisseau ».' },
+    { id:'q4', label:'Question 4', enonce:'Quelle était la blessure de l\'animal ?', type:'mcq', choices:['Une flèche dans le flanc','Sa patte dans un piège de fer','Un coup de pierre','Une morsure de serpent'], ans:1, correction:'« La patte arrière de l\'animal était prise dans un piège de fer. »' },
+    { id:'q5', label:'Question 5', enonce:'Identifiez le type de ce texte :', type:'mcq', choices:['Argumentatif','Poétique','Narratif','Explicatif'], ans:2, correction:'Il s\'agit d\'un texte narratif car il raconte une histoire avec des personnages, un lieu et des événements.' },
+    { id:'q6', label:'Question 6', enonce:'Trouvez dans le texte un mot de la même famille que « soin » :', type:'open', correction:'Le mot est « soigna » (Il la porta jusqu\'à sa cabane où il la soigna pendant plusieurs jours).' },
+    { id:'q7', label:'Question 7', enonce:'Quel temps verbal est principalement utilisé dans le 2ème paragraphe pour les actions principales ?', type:'mcq', choices:['L\'imparfait','Le présent','Le passé simple','Le futur'], ans:2, correction:'Le passé simple est utilisé pour les actions du récit : « trouva », « s\'agenouilla », « libéra », « porta ».' },
+    { id:'q8', label:'Question 8 — Production écrite', enonce:'En 8 à 10 lignes, rédigez la suite de cette histoire : que se passa-t-il après que le renard fut guéri ? (Utilisez le passé simple et l\'imparfait.)', type:'open', correction:'Réponse libre. Critères : utilisation correcte des temps du passé, cohérence avec l\'histoire, connecteurs logiques, expression soignée.' },
+  ]
+};
+
+// =============================================
+// SECTION NAVIGATION
+// =============================================
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+  const el = document.getElementById('section-' + name);
+  if (el) el.classList.add('active');
+
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.textContent.includes(name === 'accueil' ? 'Accueil' : name === 'cours' ? 'Cours' : name === 'examens' ? 'Examens' : 'Contact'))
+      t.classList.add('active');
+  });
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.textContent.includes(name === 'accueil' ? 'Accueil' : name === 'cours' ? 'Cours' : name === 'examens' ? 'Examens' : 'Contact'))
+      b.classList.add('active');
+  });
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// =============================================
+// RENDER COURSES
+// =============================================
+function renderCourses() {
+  const grid = document.getElementById('courses-grid');
+  grid.innerHTML = COURSES.map(c => `
+    <div class="course-card" onclick="openCourse('${c.id}')">
+      <div class="course-card-top" style="background:${c.color}"></div>
+      <div class="course-card-body">
+        <div class="course-num">${c.num}</div>
+        <div class="course-title">${c.title}</div>
+        <div class="course-desc">${c.desc}</div>
+        <div class="course-tags">${c.tags.map(t => `<span class="tag ${t}">${t==='grammar'?'Grammaire':t==='text'?'Texte':'Expression'}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCourse(id) {
+  const c = COURSES.find(x => x.id === id);
+  if (!c) return;
+  const d = document.getElementById('course-detail');
+  const list = document.getElementById('courses-list');
+
+  let blocksHtml = c.content.blocks.map(b => `
+    <div class="lesson-block">
+      <h3>${b.h}</h3>
+      ${b.p ? `<p>${b.p}</p>` : ''}
+      ${b.items ? `<ul>${b.items.map(i=>`<li>${i}</li>`).join('')}</ul>` : ''}
+      ${b.ex ? `<div class="exemple-box">💡 <strong>Exemple :</strong><br>${b.ex.text}</div>` : ''}
+    </div>
+  `).join('');
+
+  let exoHtml = c.content.exercices.map((q, i) => `
+    <div class="q-item" id="qc_${id}_${i}">
+      <div class="q-text">❓ ${q.q}</div>
+      <div class="q-choices">${q.choices.map((ch, ci) => `
+        <button class="q-choice" onclick="selectCourseAnswer('${id}',${i},${ci},${q.ans})">${ch}</button>
+      `).join('')}</div>
+    </div>
+  `).join('');
+
+  d.innerHTML = `
+    <button class="detail-back" onclick="closeCourse()">← Retour aux cours</button>
+    <div class="detail-h1">${c.title}</div>
+    <div class="detail-sub">${c.num} — ${c.tags.map(t=>t==='grammar'?'Grammaire':t==='text'?'Texte':'Expression').join(', ')}</div>
+    <p style="font-size:14px;color:#3d2b10;margin-bottom:24px;font-style:italic;">${c.content.intro}</p>
+    ${blocksHtml}
+    <div class="exercise-block">
+      <h4>✏️ Exercice de compréhension — ${c.title}</h4>
+      ${exoHtml}
+      <button class="check-btn" onclick="checkCourseExo('${id}')">✓ Vérifier mes réponses</button>
+      <span id="score_${id}" style="display:none;" class="score-badge"></span>
+    </div>
+  `;
+  d.classList.add('open');
+  list.style.display = 'none';
+  window.scrollTo({top: d.offsetTop - 80, behavior:'smooth'});
+}
+
+function closeCourse() {
+  document.getElementById('course-detail').classList.remove('open');
+  document.getElementById('courses-list').style.display = 'block';
+}
+
+function selectCourseAnswer(cid, qi, ci, correct) {
+  const container = document.getElementById(`qc_${cid}_${qi}`);
+  container.querySelectorAll('.q-choice').forEach(b => b.classList.remove('selected'));
+  const btns = container.querySelectorAll('.q-choice');
+  btns[ci].classList.add('selected');
+  btns[ci].dataset.chosen = ci;
+}
+
+function checkCourseExo(id) {
+  const c = COURSES.find(x => x.id === id);
+  let correct = 0;
+  c.content.exercices.forEach((q, i) => {
+    const container = document.getElementById(`qc_${id}_${i}`);
+    const btns = container.querySelectorAll('.q-choice');
+    let chosen = -1;
+    btns.forEach((b,bi) => { if (b.classList.contains('selected')) chosen = bi; });
+    btns.forEach((b,bi) => {
+      b.classList.remove('selected','correct','wrong');
+      if (bi === q.ans) b.classList.add('correct');
+      else if (bi === chosen) b.classList.add('wrong');
+    });
+    if (chosen === q.ans) correct++;
+  });
+  const badge = document.getElementById(`score_${id}`);
+  badge.textContent = `${correct}/${c.content.exercices.length}`;
+  badge.style.display = 'inline-block';
+  badge.style.background = correct >= c.content.exercices.length*0.75 ? 'var(--green)' : correct >= c.content.exercices.length*0.5 ? 'var(--amber)' : 'var(--red)';
+}
+
+// =============================================
+// RENDER EXAMS
+// =============================================
+function renderExams(filter='all') {
+  const grid = document.getElementById('exams-grid');
+  const filtered = filter === 'all' ? EXAMS : EXAMS.filter(e => e.region.includes(filter));
+  grid.innerHTML = filtered.map((e, idx) => `
+    <div class="exam-card">
+      <div class="exam-region">${e.region}</div>
+      <div class="exam-title">Examen Régional ${e.year}</div>
+      <div class="exam-btns">
+        ${e.sujet ? `<a href="${e.sujet}" target="_blank" class="exam-btn btn-sujet">📄 Sujet</a>` : `<span class="exam-btn btn-disabled">Sujet N/D</span>`}
+        ${e.correction ? `<a href="${e.correction}" target="_blank" class="exam-btn btn-correction">✅ Correction</a>` : `<span class="exam-btn btn-disabled">Correction N/D</span>`}
+        ${e.interactive ? `<button class="exam-btn btn-interactive" onclick="openInteractiveExam('${e.region} ${e.year}')">✏️ Interactif</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterExams(region, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExams(region);
+}
+
+// =============================================
+// INTERACTIVE EXAM
+// =============================================
+let examAnswers = {};
+
+function openInteractiveExam(label) {
+  showSection('examens');
+  examAnswers = {};
+  const container = document.getElementById('iexam-container');
+  const listView = document.getElementById('exams-list-view');
+
+  const questionsHtml = INTERACTIVE_EXAM.questions.map((q,i) => `
+    <div class="question" id="iq_${i}">
+      <div class="q-label">${q.label}</div>
+      <div class="q-enonce">${q.enonce}</div>
+      ${q.type==='mcq' ? `
+        <div class="q-mcq">${q.choices.map((ch,ci)=>`
+          <button class="q-mcq-opt" onclick="selectIAns(${i},${ci})" id="iopt_${i}_${ci}">${ch}</button>
+        `).join('')}</div>
+      ` : `<textarea class="q-answer" id="ians_${i}" placeholder="Rédigez votre réponse ici..." oninput="saveOpenAns(${i}, this.value)"></textarea>`}
+      <div class="correction-box" id="icorr_${i}">${q.correction}</div>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="iexam-header">
+      <div>
+        <h2>✏️ ${INTERACTIVE_EXAM.titre}</h2>
+        <p>Prof. El Khoumssi · Français 3ème Année Collège · ${label}</p>
+      </div>
+      <button class="action-btn btn-close2" onclick="closeInteractiveExam()">✕ Fermer</button>
+    </div>
+    <div class="iexam-body">
+      <div class="student-info">
+        <div><label>Nom & Prénom</label><input type="text" id="student-name" placeholder="Votre nom complet"></div>
+        <div><label>Classe</label><input type="text" id="student-class" placeholder="Ex: 3ème B"></div>
+        <div><label>Établissement</label><input type="text" id="student-school" placeholder="Nom de votre collège"></div>
+        <div><label>Date</label><input type="text" id="student-date" value="${new Date().toLocaleDateString('fr-FR')}"></div>
+      </div>
+
+      <div class="exam-part">
+        <div class="part-label">Partie I</div>
+        <div class="part-title">Compréhension Écrite (8 points)</div>
+        <div class="reading-text">
+          ${INTERACTIVE_EXAM.texte.split('\n\n').map(p=>`<p>${p}</p>`).join('')}
+          <cite>— ${INTERACTIVE_EXAM.source}</cite>
+        </div>
+        ${questionsHtml.split('</div>').slice(0,5).join('</div>')}
+      </div>
+
+      <div class="exam-part">
+        <div class="part-label">Partie II</div>
+        <div class="part-title">Langue et Grammaire (8 points)</div>
+        ${INTERACTIVE_EXAM.questions.slice(5,7).map((q,i)=>{
+          const idx = i+5;
+          return `
+            <div class="question" id="iq_${idx}">
+              <div class="q-label">${q.label}</div>
+              <div class="q-enonce">${q.enonce}</div>
+              ${q.type==='mcq' ? `<div class="q-mcq">${q.choices.map((ch,ci)=>`<button class="q-mcq-opt" onclick="selectIAns(${idx},${ci})" id="iopt_${idx}_${ci}">${ch}</button>`).join('')}</div>` : `<textarea class="q-answer" id="ians_${idx}" placeholder="Rédigez votre réponse ici..." oninput="saveOpenAns(${idx}, this.value)"></textarea>`}
+              <div class="correction-box" id="icorr_${idx}">${q.correction}</div>
+            </div>`;
+        }).join('')}
+      </div>
+
+      <div class="exam-part">
+        <div class="part-label">Partie III</div>
+        <div class="part-title">Production Écrite (4 points)</div>
+        ${(() => {
+          const q = INTERACTIVE_EXAM.questions[7]; const idx = 7;
+          return `<div class="question" id="iq_${idx}">
+            <div class="q-label">${q.label}</div>
+            <div class="q-enonce">${q.enonce}</div>
+            <textarea class="q-answer" id="ians_${idx}" style="min-height:140px;" placeholder="Rédigez votre texte ici..." oninput="saveOpenAns(${idx}, this.value)"></textarea>
+            <div class="correction-box" id="icorr_${idx}">${q.correction}</div>
+          </div>`;
+        })()}
+      </div>
+
+      <div class="exam-actions">
+        <button class="action-btn btn-corriger" onclick="corriger()">✅ Corriger l'examen</button>
+        <button class="action-btn btn-whatsapp" onclick="sendWhatsApp()">📱 Envoyer au Prof. (WhatsApp)</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+        <button class="action-btn btn-reset" onclick="resetExam()">🔄 Recommencer</button>
+      </div>
+      <div class="score-display" id="score-display">
+        <div class="score-big" id="score-value">—/20</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+    </div>
+  `;
+
+  container.classList.add('open');
+  listView.style.display = 'none';
+  window.scrollTo({top: container.offsetTop - 80, behavior:'smooth'});
+}
+
+function closeInteractiveExam() {
+  document.getElementById('iexam-container').classList.remove('open');
+  document.getElementById('iexam-container').innerHTML = '';
+  document.getElementById('exams-list-view').style.display = 'block';
+}
+
+function selectIAns(qi, ci) {
+  const btns = document.querySelectorAll(`#iq_${qi} .q-mcq-opt`);
+  btns.forEach(b => b.classList.remove('sel'));
+  document.getElementById(`iopt_${qi}_${ci}`).classList.add('sel');
+  examAnswers[qi] = ci;
+}
+
+function saveOpenAns(qi, val) { examAnswers[qi] = val; }
+
+function corriger() {
+  let score = 0;
+  INTERACTIVE_EXAM.questions.forEach((q,i) => {
+    const corrBox = document.getElementById(`icorr_${i}`);
+    corrBox.classList.add('show');
+    if (q.type === 'mcq') {
+      const chosen = examAnswers[i];
+      const btns = document.querySelectorAll(`#iq_${i} .q-mcq-opt`);
+      btns.forEach((b,bi) => {
+        b.classList.remove('sel','ok','err');
+        if (bi === q.ans) b.classList.add('ok');
+        else if (bi === chosen) b.classList.add('err');
+      });
+      if (chosen === q.ans) score += 2;
+    } else {
+      const ans = examAnswers[i] || '';
+      if (ans.length > 30) score += 4;
+      else if (ans.length > 10) score += 2;
+    }
+  });
+  const sd = document.getElementById('score-display');
+  const sv = document.getElementById('score-value');
+  const sm = document.getElementById('score-msg');
+  sd.classList.add('show');
+  sv.textContent = `${score}/20`;
+  sm.textContent = score >= 16 ? '🏆 Excellent ! Félicitations !' : score >= 12 ? '✅ Bien ! Continue ainsi.' : score >= 10 ? '⚠️ Assez bien. Revois les points difficiles.' : '❗ Insuffisant. Recommence et consulte les cours.';
+  sd.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function sendWhatsApp() {
+  const name = document.getElementById('student-name')?.value || '(Nom non renseigné)';
+  const cls = document.getElementById('student-class')?.value || '';
+  const school = document.getElementById('student-school')?.value || '';
+  const date = document.getElementById('student-date')?.value || new Date().toLocaleDateString('fr-FR');
+
+  let msg = `✏️ *Examen Interactif — Français 3ème Collège*\n`;
+  msg += `👤 Élève : ${name}\n`;
+  if (cls) msg += `🏫 Classe : ${cls}\n`;
+  if (school) msg += `🏛️ Établissement : ${school}\n`;
+  msg += `📅 Date : ${date}\n\n`;
+
+  INTERACTIVE_EXAM.questions.forEach((q,i) => {
+    msg += `*${q.label}* : ${q.enonce}\n`;
+    if (q.type === 'mcq') {
+      const chosen = examAnswers[i];
+      msg += chosen !== undefined ? `Réponse : ${q.choices[chosen]}\n` : `Réponse : (non répondu)\n`;
+    } else {
+      const ans = examAnswers[i] || '(non répondu)';
+      msg += `Réponse : ${ans.substring(0,200)}${ans.length>200?'...':''}\n`;
+    }
+    msg += '\n';
+  });
+
+  const encoded = encodeURIComponent(msg);
+  window.open(`https://wa.me/2120749641?text=${encoded}`, '_blank');
+}
+
+function resetExam() {
+  examAnswers = {};
+  document.querySelectorAll('.q-mcq-opt').forEach(b => b.classList.remove('sel','ok','err'));
+  document.querySelectorAll('.q-answer').forEach(ta => ta.value = '');
+  document.querySelectorAll('.correction-box').forEach(b => b.classList.remove('show'));
+  document.getElementById('score-display')?.classList.remove('show');
+  window.scrollTo({top: document.getElementById('iexam-container').offsetTop - 80, behavior:'smooth'});
+}
+
+// "demo" from accueil
+function openInteractiveExam(label) {
+  showSection('examens');
+  setTimeout(() => {
+    examAnswers = {};
+    const container = document.getElementById('iexam-container');
+    const listView = document.getElementById('exams-list-view');
+    _buildInteractiveExam(container, listView, label);
+  }, 100);
+}
+
+function _buildInteractiveExam(container, listView, label) {
+  const questionsHtml_all = INTERACTIVE_EXAM.questions.map((q,idx) => {
+    return `<div class="question" id="iq_${idx}">
+      <div class="q-label">${q.label}</div>
+      <div class="q-enonce">${q.enonce}</div>
+      ${q.type==='mcq' ? `<div class="q-mcq">${q.choices.map((ch,ci)=>`<button class="q-mcq-opt" onclick="selectIAns(${idx},${ci})" id="iopt_${idx}_${ci}">${ch}</button>`).join('')}</div>` : `<textarea class="q-answer" id="ians_${idx}" style="${idx===7?'min-height:140px;':''}" placeholder="Rédigez votre réponse ici..." oninput="saveOpenAns(${idx}, this.value)"></textarea>`}
+      <div class="correction-box" id="icorr_${idx}">${q.correction}</div>
+    </div>`;
+  });
+
+  container.innerHTML = `
+    <div class="iexam-header">
+      <div>
+        <h2>✏️ Examen Interactif de Français</h2>
+        <p>Prof. El Khoumssi · 3ème Année Collège · ${label}</p>
+      </div>
+      <button class="action-btn btn-close2" onclick="closeInteractiveExam()">✕ Fermer</button>
+    </div>
+    <div class="iexam-body">
+      <div class="student-info">
+        <div><label>Nom & Prénom</label><input type="text" id="student-name" placeholder="Votre nom complet"></div>
+        <div><label>Classe</label><input type="text" id="student-class" placeholder="Ex: 3ème B"></div>
+        <div><label>Établissement</label><input type="text" id="student-school" placeholder="Nom de votre collège"></div>
+        <div><label>Date</label><input type="text" id="student-date" value="${new Date().toLocaleDateString('fr-FR')}"></div>
+      </div>
+      <div class="exam-part">
+        <div class="part-label">Partie I — Compréhension Écrite (8 points)</div>
+        <div class="reading-text">${INTERACTIVE_EXAM.texte.split('\n\n').map(p=>`<p>${p}</p>`).join('')}<cite>— ${INTERACTIVE_EXAM.source}</cite></div>
+        ${questionsHtml_all.slice(0,5).join('')}
+      </div>
+      <div class="exam-part">
+        <div class="part-label">Partie II — Langue et Grammaire (8 points)</div>
+        ${questionsHtml_all.slice(5,7).join('')}
+      </div>
+      <div class="exam-part">
+        <div class="part-label">Partie III — Production Écrite (4 points)</div>
+        ${questionsHtml_all[7]}
+      </div>
+      <div class="exam-actions">
+        <button class="action-btn btn-corriger" onclick="corriger()">✅ Corriger l'examen</button>
+        <button class="action-btn btn-whatsapp" onclick="sendWhatsApp()">📱 Envoyer au Prof. (WhatsApp)</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+        <button class="action-btn btn-reset" onclick="resetExam()">🔄 Recommencer</button>
+      </div>
+      <div class="score-display" id="score-display">
+        <div class="score-big" id="score-value">—/20</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+    </div>
+  `;
+  container.classList.add('open');
+  listView.style.display = 'none';
+  window.scrollTo({top: container.offsetTop - 80, behavior:'smooth'});
+}
+
+// Override openInteractiveExam to use new builder
+window.openInteractiveExamFromList = function(label) {
+  showSection('examens');
+  setTimeout(() => {
+    examAnswers = {};
+    const container = document.getElementById('iexam-container');
+    const listView = document.getElementById('exams-list-view');
+    _buildInteractiveExam(container, listView, label);
+  }, 100);
+};
+
+// =============================================
+// INIT
+// =============================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderCourses();
+  renderExams();
+
+  // Fix exam interactive buttons to use the actual builder
+  document.getElementById('exams-grid').addEventListener('click', function(e) {
+    const btn = e.target.closest('.btn-interactive');
+    if (btn) {
+      const card = btn.closest('.exam-card');
+      const label = card.querySelector('.exam-region').textContent + ' — ' + card.querySelector('.exam-title').textContent;
+      examAnswers = {};
+      const container = document.getElementById('iexam-container');
+      const listView = document.getElementById('exams-list-view');
+      _buildInteractiveExam(container, listView, label);
+    }
+  });
+});
+</script>
+</body>
+</html>
